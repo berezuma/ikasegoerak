@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ikas-egoerak | LOMLOE Biltegia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #0f766e;
+            --color-primary-light: #14b8a6;
+            --color-primary-dark: #115e59;
+            --color-primary-bg: #f0fdfa;
+            --color-bg: #f8fafc;
+            --color-surface: #ffffff;
+            --color-text: #0f172a;
+            --color-text-secondary: #64748b;
+            --color-text-muted: #94a3b8;
+            --color-border: #e2e8f0;
+            --color-border-light: #f1f5f9;
+            --color-accent-lh: #2563eb;
+            --color-accent-lh-bg: #eff6ff;
+            --color-accent-dbh: #7c3aed;
+            --color-accent-dbh-bg: #f5f3ff;
+            --color-accent-bat: #db2777;
+            --color-accent-bat-bg: #fdf2f8;
+            --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+            --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-full: 9999px;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero / Header */
+        .hero {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
+            color: white;
+            padding: 2.5rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.2);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            backdrop-filter: blur(8px);
+        }
+        .logo-text h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .hero-stat {
+            text-align: center;
+            background: rgba(255,255,255,0.12);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            backdrop-filter: blur(8px);
+        }
+        .hero-stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+        .hero-stat-label {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Search */
+        .search-container {
+            position: relative;
+        }
+        .search-container svg {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-primary);
+            opacity: 0.6;
+        }
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.25rem 1rem 3.25rem;
+            border: 2px solid rgba(255,255,255,0.25);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            backdrop-filter: blur(8px);
+            transition: var(--transition);
+        }
+        .search-input::placeholder { color: rgba(255,255,255,0.6); }
+        .search-input:focus {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        /* Layout */
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Filters */
+        .filters {
+            position: sticky;
+            top: 1rem;
+            height: fit-content;
+        }
+        .filters-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.25rem 1rem;
+            border-bottom: 1px solid var(--color-border-light);
+        }
+        .filters-header h2 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text);
+        }
+        .clear-filters {
+            background: none;
+            border: none;
+            color: var(--color-primary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .clear-filters:hover { color: var(--color-primary-dark); text-decoration: underline; }
+
+        .filter-group {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--color-border-light);
+        }
+        .filter-group:last-child { border-bottom: none; }
+        .filter-group h3 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.75rem;
+        }
+        .filter-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 0.3rem 0;
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+        .filter-group label:hover { color: var(--color-primary); }
+        .filter-group input[type="checkbox"] {
+            width: 1.1rem;
+            height: 1.1rem;
+            cursor: pointer;
+            accent-color: var(--color-primary);
+            border-radius: 4px;
+        }
+
+        /* Results */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .results-count {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+        .results-count strong {
+            color: var(--color-text);
+            font-weight: 700;
+        }
+        .sort-select {
+            padding: 0.5rem 0.85rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-family: inherit;
+            background: var(--color-surface);
+            color: var(--color-text);
+            cursor: pointer;
+            outline: none;
+            transition: var(--transition);
+        }
+        .sort-select:focus { border-color: var(--color-primary); }
+
+        /* Cards Grid */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-xs);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary-light);
+        }
+
+        .card-top {
+            padding: 1.25rem 1.25rem 0;
+        }
+        .card-badges {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.85rem;
+        }
+        .badge {
+            padding: 0.2rem 0.65rem;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .badge-lh { background: var(--color-accent-lh-bg); color: var(--color-accent-lh); }
+        .badge-dbh { background: var(--color-accent-dbh-bg); color: var(--color-accent-dbh); }
+        .badge-bat { background: var(--color-accent-bat-bg); color: var(--color-accent-bat); }
+        .badge-erkidegoa {
+            background: var(--color-border-light);
+            color: var(--color-text-secondary);
+            border: 1px solid var(--color-border);
+        }
+        .badge-lang {
+            background: var(--color-primary-bg);
+            color: var(--color-primary);
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+        }
+
+        .card-body {
+            padding: 0 1.25rem;
+            flex-grow: 1;
+        }
+        .card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 0.65rem;
+        }
+        .card-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.78rem;
+            color: var(--color-text-secondary);
+        }
+        .card-meta-item svg {
+            width: 14px;
+            height: 14px;
+            color: var(--color-text-muted);
+        }
+
+        .card-arloak {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-bottom: 0.75rem;
+        }
+        .arlo-tag {
+            padding: 0.15rem 0.5rem;
+            background: var(--color-border-light);
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            line-height: 1.55;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.85rem 1.25rem;
+            border-top: 1px solid var(--color-border-light);
+            background: var(--color-bg);
+            margin-top: auto;
+        }
+        .card-source {
+            font-size: 0.72rem;
+            color: var(--color-text-muted);
+            max-width: 55%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .card-source span {
+            font-weight: 500;
+        }
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            background: var(--color-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: inherit;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .btn-link:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-1px);
+        }
+        .btn-link svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* No results */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--color-text-secondary);
+        }
+        .no-results-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.4;
+        }
+        .no-results h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        /* Footer */
+        .page-footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--color-text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--color-border);
+            margin-top: 2rem;
+        }
+        .page-footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        .page-footer a:hover { text-decoration: underline; }
+
+        /* Mobile */
+        .mobile-filter-btn {
+            display: none;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: var(--radius-sm);
+            color: white;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+        }
+        .mobile-filter-btn svg { width: 16px; height: 16px; }
+
+        .filters-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 99;
+        }
+        .filters-close-btn {
+            display: none;
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+
+        @media (max-width: 1024px) {
+            .hero { padding: 1.5rem 1rem; }
+            .hero-stats { display: none; }
+            .layout {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            .filters {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 85%;
+                max-width: 320px;
+                height: 100%;
+                z-index: 100;
+                overflow-y: auto;
+                border-radius: 0;
+            }
+            .filters.active { display: block; }
+            .filters-card { border-radius: 0; min-height: 100vh; }
+            .filters-close-btn { display: block; }
+            .filters-overlay.active { display: block; }
+            .mobile-filter-btn { display: flex; }
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (min-width: 1025px) and (max-width: 1200px) {
+            .results-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-top">
+                <div class="logo-title">
+                    <div class="logo-icon">&#128218;</div>
+                    <div class="logo-text">
+                        <h1>LOMLOE Biltegia</h1>
+                        <p>Ikas-egoeren biltegi irekia</p>
+                    </div>
+                </div>
+                <div class="hero-stats" id="heroStats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value" id="statTotal">0</div>
+                        <div class="hero-stat-label">Ikas-egoera</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value" id="statErkidegoa">0</div>
+                        <div class="hero-stat-label">Erkidego</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value" id="statEtapa">3</div>
+                        <div class="hero-stat-label">Etapa</div>
+                    </div>
+                </div>
+                <button class="mobile-filter-btn" id="mobileFilterBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"/></svg>
+                    Filtroak
+                </button>
+            </div>
+            <div class="search-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+                <input type="search" class="search-input" id="searchInput" placeholder="Bilatu izenburua, arloa, etapa edo gako-hitza...">
+            </div>
+        </div>
+    </header>
+
+    <div class="filters-overlay" id="filtersOverlay"></div>
+
+    <main class="layout">
+        <aside class="filters" id="filtersPanel">
+            <div class="filters-card">
+                <div class="filters-header">
+                    <h2>Filtroak</h2>
+                    <button class="clear-filters" id="clearFiltersBtn">Garbitu</button>
+                </div>
+
+                <section class="filter-group">
+                    <h3>Etapa</h3>
+                    <label><input type="checkbox" value="LH" class="filter-etapa"> LH (Lehen Hezkuntza)</label>
+                    <label><input type="checkbox" value="DBH" class="filter-etapa"> DBH (Bigarren Hezkuntza)</label>
+                    <label><input type="checkbox" value="BAT" class="filter-etapa"> Batxilergoa</label>
+                </section>
+
+                <section class="filter-group" id="erkidegoaFilterGroup">
+                    <h3>Erkidegoa</h3>
+                </section>
+
+                <section class="filter-group">
+                    <h3>Hizkuntza</h3>
+                    <label><input type="checkbox" value="EU" class="filter-hizkuntza"> Euskaraz</label>
+                    <label><input type="checkbox" value="ES" class="filter-hizkuntza"> Gazteleraz</label>
+                </section>
+
+                <button class="filters-close-btn" id="filtersCloseBtn">Itxi filtroak</button>
+            </div>
+        </aside>
+
+        <section class="results">
+            <div class="results-header">
+                <p class="results-count"><strong id="resultCount">0</strong> ikas-egoera aurkitu dira</p>
+                <select class="sort-select" id="sortSelect">
+                    <option value="az">Izenburua (A-Z)</option>
+                    <option value="za">Izenburua (Z-A)</option>
+                    <option value="etapa">Etaparen arabera</option>
+                    <option value="erkidegoa">Erkidegoaren arabera</option>
+                    <option value="saioak">Saio kopurua</option>
+                </select>
+            </div>
+            <div class="results-grid" id="resultsGrid"></div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>LOMLOE Biltegia &mdash; Ikas-egoeren biltegi irekia hezkuntza komunitatearentzat</p>
+        <p>Iturriak: <a href="https://curriculuma.euskadi.eus" target="_blank">Curriculumgunea</a> &middot; <a href="https://www.berrigasteiz.com" target="_blank">Berrigasteiz</a> &middot; <a href="https://irakurgune.euskadi.eus" target="_blank">Irakurgunea</a> &middot; <a href="https://intef.es" target="_blank">INTEF</a> &middot; <a href="https://programacrea.educarex.es" target="_blank">CREA</a> &middot; <a href="https://www3.gobiernodecanarias.org/medusa/ecoescuela/sa/" target="_blank">SitúATE</a></p>
+    </footer>
+
+    <script>
+        let datuBasea = [];
+
+        const erkidegoaIzenak = {
+            "EAE": "EAE (Euskadi)",
+            "AND": "AND (Andaluzia)",
+            "EXT": "EXT (Extremadura)",
+            "CAN": "CAN (Kanariak)",
+            "EST": "EST (Estatua / INTEF)",
+            "AST": "AST (Asturias)"
+        };
+
+        // Load JSON
+        fetch('data/ikas-egoerak.json')
+            .then(r => r.json())
+            .then(data => {
+                datuBasea = data;
+                init();
+            })
+            .catch(() => {
+                document.getElementById('resultsGrid').innerHTML = '<div class="no-results"><div class="no-results-icon">&#9888;&#65039;</div><h3>Ezin izan da datuak kargatu</h3><p>Egiaztatu data/ikas-egoerak.json fitxategia existitzen dela.</p></div>';
+            });
+
+        const resultsGrid = document.getElementById('resultsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const resultCount = document.getElementById('resultCount');
+        const sortSelect = document.getElementById('sortSelect');
+        const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+        const mobileFilterBtn = document.getElementById('mobileFilterBtn');
+        const filtersPanel = document.getElementById('filtersPanel');
+        const filtersOverlay = document.getElementById('filtersOverlay');
+        const filtersCloseBtn = document.getElementById('filtersCloseBtn');
+
+        function init() {
+            buildErkidegoaFilters();
+            updateStats();
+            filterAndSortData();
+            setupEventListeners();
+        }
+
+        function buildErkidegoaFilters() {
+            const erkidegoak = [...new Set(datuBasea.map(d => d.erkidegoa))].sort();
+            const group = document.getElementById('erkidegoaFilterGroup');
+            erkidegoak.forEach(erk => {
+                const label = document.createElement('label');
+                const input = document.createElement('input');
+                input.type = 'checkbox';
+                input.value = erk;
+                input.className = 'filter-erkidegoa';
+                label.appendChild(input);
+                label.appendChild(document.createTextNode(' ' + (erkidegoaIzenak[erk] || erk)));
+                group.appendChild(label);
+            });
+        }
+
+        function updateStats() {
+            document.getElementById('statTotal').textContent = datuBasea.length;
+            const erkidegoak = new Set(datuBasea.map(d => d.erkidegoa));
+            document.getElementById('statErkidegoa').textContent = erkidegoak.size;
+        }
+
+        function getBadgeClass(etapa) {
+            if (etapa === 'LH') return 'badge-lh';
+            if (etapa === 'DBH') return 'badge-dbh';
+            if (etapa === 'BAT') return 'badge-bat';
+            return 'badge-erkidegoa';
+        }
+
+        function renderCards(data) {
+            resultsGrid.innerHTML = '';
+            resultCount.textContent = data.length;
+
+            if (data.length === 0) {
+                resultsGrid.innerHTML = '<div class="no-results"><div class="no-results-icon">&#128269;</div><h3>Ez da emaitzarik aurkitu</h3><p>Saiatu beste bilaketa-termino batekin edo garbitu filtroak.</p></div>';
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const arloakHTML = item.arloak.map(a => `<span class="arlo-tag">${a}</span>`).join('');
+
+                card.innerHTML = `
+                    <div class="card-top">
+                        <div class="card-badges">
+                            <span class="badge ${getBadgeClass(item.etapa)}">${item.etapa} &middot; ${item.maila}</span>
+                            <span class="badge badge-erkidegoa">${item.erkidegoa}</span>
+                            <span class="badge badge-lang">${item.hizkuntza === 'EU' ? 'Euskara' : 'Gaztelania'}</span>
+                        </div>
+                        <h3 class="card-title">${item.izenburua}</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-arloak">${arloakHTML}</div>
+                        <div class="card-meta">
+                            <span class="card-meta-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                                ${item.saioak} saio
+                            </span>
+                            <span class="card-meta-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0-3-3m3 3 3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"/></svg>
+                                ${item.produktua}
+                            </span>
+                        </div>
+                        <p class="card-desc">${item.deskribapena}</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-source" title="${item.jatorria} | ${item.lizentzia}">
+                            <span>${item.jatorria}</span> &middot; ${item.lizentzia}
+                        </div>
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-link">
+                            Ikusi
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                        </a>
+                    </div>
+                `;
+                resultsGrid.appendChild(card);
+            });
+        }
+
+        function getCheckedValues(selector) {
+            return Array.from(document.querySelectorAll(selector))
+                .filter(n => n.checked)
+                .map(n => n.value);
+        }
+
+        function filterAndSortData() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const checkedEtapa = getCheckedValues('.filter-etapa');
+            const checkedErkidegoa = getCheckedValues('.filter-erkidegoa');
+            const checkedHizkuntza = getCheckedValues('.filter-hizkuntza');
+            const sortVal = sortSelect.value;
+
+            let filtered = datuBasea.filter(item => {
+                const matchSearch = !searchTerm ||
+                    item.izenburua.toLowerCase().includes(searchTerm) ||
+                    item.deskribapena.toLowerCase().includes(searchTerm) ||
+                    item.arloak.some(a => a.toLowerCase().includes(searchTerm)) ||
+                    item.etapa.toLowerCase().includes(searchTerm) ||
+                    item.maila.toLowerCase().includes(searchTerm) ||
+                    item.produktua.toLowerCase().includes(searchTerm) ||
+                    item.erkidegoa.toLowerCase().includes(searchTerm);
+
+                const matchEtapa = checkedEtapa.length === 0 || checkedEtapa.includes(item.etapa);
+                const matchErkidegoa = checkedErkidegoa.length === 0 || checkedErkidegoa.includes(item.erkidegoa);
+                const matchHizkuntza = checkedHizkuntza.length === 0 || checkedHizkuntza.includes(item.hizkuntza);
+
+                return matchSearch && matchEtapa && matchErkidegoa && matchHizkuntza;
+            });
+
+            filtered.sort((a, b) => {
+                switch (sortVal) {
+                    case 'az': return a.izenburua.localeCompare(b.izenburua, 'eu');
+                    case 'za': return b.izenburua.localeCompare(a.izenburua, 'eu');
+                    case 'etapa': return a.etapa.localeCompare(b.etapa) || a.maila.localeCompare(b.maila);
+                    case 'erkidegoa': return a.erkidegoa.localeCompare(b.erkidegoa);
+                    case 'saioak': return b.saioak - a.saioak;
+                    default: return 0;
+                }
+            });
+
+            renderCards(filtered);
+        }
+
+        function toggleFilters(show) {
+            filtersPanel.classList.toggle('active', show);
+            filtersOverlay.classList.toggle('active', show);
+            document.body.style.overflow = show ? 'hidden' : '';
+        }
+
+        function setupEventListeners() {
+            searchInput.addEventListener('input', filterAndSortData);
+            sortSelect.addEventListener('change', filterAndSortData);
+
+            document.addEventListener('change', e => {
+                if (e.target.matches('.filter-etapa, .filter-erkidegoa, .filter-hizkuntza')) {
+                    filterAndSortData();
+                }
+            });
+
+            clearFiltersBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                document.querySelectorAll('.filter-etapa, .filter-erkidegoa, .filter-hizkuntza')
+                    .forEach(cb => cb.checked = false);
+                sortSelect.value = 'az';
+                filterAndSortData();
+            });
+
+            mobileFilterBtn.addEventListener('click', () => toggleFilters(true));
+            filtersOverlay.addEventListener('click', () => toggleFilters(false));
+            filtersCloseBtn.addEventListener('click', () => toggleFilters(false));
+        }
+    </script>
+</body>
+</html>
